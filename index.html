@@ -135,7 +135,29 @@ src="https://www.facebook.com/tr?id=1745762417174568&ev=PageView&noscript=1"
       font-size: 13px;
       font-weight: 600;
       color: #d1fae5;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+
+    /* Countdown Pill */
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(6, 78, 59, 0.75);
+      border: 1px solid rgba(82, 255, 184, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 14px;
+    }
+
+    .countdown-box span {
+      color: #52ffb8;
+      font-weight: 800;
+      font-size: 13px;
     }
 
     /* Glowing Mint CTA Button */
@@ -271,8 +293,13 @@ src="https://www.facebook.com/tr?id=1745762417174568&ev=PageView&noscript=1"
       🎓 Beginner-Friendly Study Notes &amp; Case Studies
     </div>
 
+    <!-- 3 Second Auto-Redirect Countdown -->
+    <div class="countdown-box" id="countdown-container">
+      ⏳ Redirecting to Telegram in <span id="timer">3</span>s...
+    </div>
+
     <!-- Main Telegram CTA Button -->
-    <a href="https://t.me/+N8Y9RIDoWDlkNDQ1" class="cta-btn" target="_blank" rel="noopener noreferrer">
+    <a href="https://t.me/+N8Y9RIDoWDlkNDQ1" class="cta-btn" id="telegram-link">
       <svg viewBox="0 0 24 24">
         <path d="M21.9 4.6c.2-.8-.5-1.5-1.3-1.2L2.8 10.3c-.9.3-.8 1.6.1 1.9l4.6 1.4 1.7 5.4c.2.7 1.1.9 1.6.4l2.5-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l1.9-15.1zM9.4 13.1l8.6-5.4-6.9 6.6-.3 3.2-1.4-4.4z"/>
       </svg>
@@ -306,6 +333,27 @@ src="https://www.facebook.com/tr?id=1745762417174568&ev=PageView&noscript=1"
   <a href="https://t.me/+IabhBO_zeSc0Yjk9" class="agency-footer" target="_blank" rel="noopener noreferrer">
     &#10024; Ads Managed by <span>AdScale Agency</span>
   </a>
+
+  <!-- Auto Redirect Script -->
+  <script>
+    (function() {
+      let seconds = 3;
+      const timerEl = document.getElementById('timer');
+      const containerEl = document.getElementById('countdown-container');
+      const telegramUrl = "https://t.me/+N8Y9RIDoWDlkNDQ1";
+
+      const countdown = setInterval(function() {
+        seconds--;
+        if (seconds > 0) {
+          timerEl.textContent = seconds;
+        } else {
+          clearInterval(countdown);
+          containerEl.innerHTML = "🚀 Opening Telegram...";
+          window.location.href = telegramUrl;
+        }
+      }, 1000);
+    })();
+  </script>
 
 </body>
 </html>
